@@ -42,6 +42,20 @@ require("lazy").setup({
 		},
 		{ 'neovim/nvim-lspconfig' },
 		{ 'projekt0n/github-nvim-theme' },
+		{
+			"yetone/avante.nvim",
+			build = "make",
+			event = "VeryLazy",
+			version = false,
+			opts = {
+				provider = "gemini",
+			},
+			dependencies = {
+				"nvim-lua/plenary.nvim",
+				"MunifTanjim/nui.nvim",
+				"nvim-tree/nvim-web-devicons",
+			},
+		},
 	},
 	-- Configure any other settings here. See the documentation for more details.
 	-- colorscheme that will be used when installing plugins.
