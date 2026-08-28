@@ -63,6 +63,28 @@ require("lazy").setup({
 	-- automatically check for plugin updates
 	checker = { enabled = true },
 })
+
+-- Telescope shortcuts: :T files or :T dir
+vim.api.nvim_create_user_command("T", function(opts)
+    local builtin = require("telescope.builtin")
+
+    if opts.args == "files" then
+        builtin.find_files()
+    elseif opts.args == "dir" then
+        builtin.find_files({
+            prompt_title = "Find Directories",
+            find_command = { "fd", "--type", "d" },
+        })
+    else
+        vim.notify("Usage: :T files or :T dir", vim.log.levels.ERROR)
+    end
+end, {
+    nargs = 1,
+    complete = function()
+        return { "files", "dir" }
+    end,
+})
+
 -- HOP: place this in one of your configuration file(s)
 local hop = require('hop')
 local directions = require('hop.hint').HintDirection
